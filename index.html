@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Prompts IA</title>
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 Gerador de Prompts IA</h1>
+    
+    <div class="form-group">
+      <label>Modelo de Prompt:</label>
+      <div class="template-selector">
+        <div class="template-btn active" onclick="selectTemplate('basic')">Básico</div>
+        <div class="template-btn" onclick="selectTemplate('detailed')">Detalhado</div>
+        <div class="template-btn" onclick="selectTemplate('creative')">Criativo</div>
+        <div class="template-btn" onclick="selectTemplate('professional')">Profissional</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Papel/Persona:</label>
+      <div class="input-group">
+        <input type="text" id="role" placeholder="Ex: especialista em marketing digital">
+        <button class="preset-btn" onclick="showRolePresets()">Presets</button>
+      </div>
+      <div class="error-message" id="roleError">Campo obrigatório</div>
+    </div>
+
+    <div class="form-group">
+      <label>Tarefa Principal:</label>
+      <div class="input-group">
+        <textarea id="task" rows="3" placeholder="Descreva detalhadamente o que precisa ser feito..."></textarea>
+        <button class="preset-btn" onclick="showTaskPresets()">Presets</button>
+      </div>
+      <div class="error-message" id="taskError">Campo obrigatório</div>
+    </div>
+
+    <div class="form-group">
+      <label>Tom/Estilo:</label>
+      <div class="input-group">
+        <select id="tone">
+          <option value="">Selecione um tom...</option>
+          <option value="profissional">Profissional</option>
+          <option value="casual">Casual</option>
+          <option value="técnico">Técnico</option>
+          <option value="criativo">Criativo</option>
+          <option value="persuasivo">Persuasivo</option>
+          <option value="educativo">Educativo</option>
+          <option value="amigável">Amigável</option>
+          <option value="formal">Formal</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Contexto Adicional (opcional):</label>
+      <textarea id="context" rows="2" placeholder="Informações extras, público-alvo, restrições..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Formato de Saída (opcional):</label>
+      <input type="text" id="format" placeholder="Ex: lista com 5 itens, texto de 200 palavras...">
+    </div>
+
+    <button class="generate-btn" onclick="generatePrompt()">✨ Gerar Prompt</button>
+
+    <div class="output-container">
+      <button class="copy-btn" onclick="copyToClipboard()" id="copyBtn">📋 Copiar</button>
+      <pre id="output">Seu prompt gerado aparecerá aqui...</pre>
+    </div>
+  </div>
+<script src="./script.js"></script>
+  
+</body>
+</html>
